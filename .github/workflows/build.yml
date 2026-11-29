@@ -16,7 +16,11 @@ on:
 jobs:
   build:
     name: ${{ inputs.source_repo }}@${{ inputs.source_ref }}
-    runs-on: ubuntu-latest
+    # Pin to Ubuntu 24.04 (noble): init_build_environment.sh whitelists OS
+    # codenames up to noble and rejects ubuntu-26.04 (resolute), which
+    # ubuntu-latest moved to; pinning also keeps cached host toolchains aligned
+    # with the runner's glibc and system libraries.
+    runs-on: ubuntu-24.04
     timeout-minutes: 360
     permissions:
       contents: write   # releases
